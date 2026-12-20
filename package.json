@@ -32,5 +32,11 @@
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20"
+  },
+  "overrides": {
+    "vite": "^6.4.6",
+    "sharp": "^0.35.6",
+    "toml": "^5.0.1",
+    "tar": "^8.1.4"
   }
 }
