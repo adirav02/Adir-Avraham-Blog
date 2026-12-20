@@ -24,7 +24,7 @@
     "astro": "^7.5.2",
     "autoprefixer": "^10.7.1",
     "drizzle-orm": "^0.45.4",
-    "oxc-transform-react": "^0.156.0",
+    "oxc-transform-react": "^0.163.0",
     "postcss": "^8.5.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
