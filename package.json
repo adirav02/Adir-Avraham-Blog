@@ -3,40 +3,59 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev --remote",
+    "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build --remote",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/db": "^0.11.4",
-    "@astrojs/mdx": "^4.3.14",
-    "@astrojs/netlify": "^6.6.5",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/netlify": "^8.2.15",
     "@astrojs/partytown": "^2.1.9",
-    "@astrojs/react": "^3.5.0",
+    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
-    "@astrojs/tailwind": "^5.1.0",
+    "@libsql/client": "^0.18.0",
     "@react-email/components": "^1.0.12",
-    "@react-email/render": "0.0.13",
+    "@react-email/render": "^2.3.2",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.0",
-    "astro": "^5.18.2",
-    "esbuild": "^0.25.12",
+    "astro": "^7.5.2",
+    "autoprefixer": "^10.7.1",
+    "drizzle-orm": "^0.45.4",
+    "oxc-transform-react": "^0.156.0",
+    "postcss": "^8.5.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "resend": "^3.2.0",
+    "resend": "^6.50.0",
     "sanitize-html": "^2.19.0",
     "tailwindcss": "^3.4.19",
-    "uuid": "^9.0.1"
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20"
   },
+  "engines": {
+    "node": "24.x"
+  },
   "overrides": {
-    "vite": "^6.4.6",
-    "sharp": "^0.35.6",
-    "toml": "^5.0.1",
-    "tar": "^8.1.4"
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    },
+    "@netlify/zip-it-and-ship-it": {
+      "minimatch": "^11.0.19"
+    },
+    "archiver": {
+      "readdir-glob": "^4.0.0"
+    },
+    "@vercel/nft": {
+      "glob": "^15.0.9"
+    },
+    "tar": "^8.1.10",
+    "svgo": {
+      "css-select": "^7.0.0"
+    },
+    "css-what": "^8.1.0"
   }
 }

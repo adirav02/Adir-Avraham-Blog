@@ -1,6 +1,7 @@
 export const prerender = false;
 import type { APIRoute } from "astro";
-import { Newsletter, db, eq } from "astro:db";
+import { Newsletter, getDb } from "../../../db/client";
+import { eq } from "drizzle-orm";
 
 export const DELETE: APIRoute = async ({ params }) => {
   const id = String(params.id);
@@ -18,7 +19,7 @@ export const DELETE: APIRoute = async ({ params }) => {
   }
 
   try {
-    const res = await db.delete(Newsletter).where(eq(Newsletter.id, id));
+    const res = await (await getDb()).delete(Newsletter).where(eq(Newsletter.id, id));
     if (res) {
       return new Response(null, { status: 204 });
     } else {
@@ -55,7 +56,7 @@ export const PATCH: APIRoute = async ({ params, request }) => {
   }
 
   try {
-    const res = await db
+    const res = await (await getDb())
       .update(Newsletter)
       .set({ fullName })
       .where(eq(Newsletter.id, id));

@@ -8,7 +8,7 @@ type Props = {
 
 const {post} = Astro.props;
 const {author, description, title, cover, coverAlt} = post.data
-const url = `/articles/${post.slug}`;
+const url = `/articles/${post.id}`;
 
 ---
 

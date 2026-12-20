@@ -1,5 +1,6 @@
 ---
-import { ViewTransitions } from "astro:transitions";
+import "../styles/tailwind.css";
+import { ClientRouter } from "astro:transitions";
 
 
 
@@ -57,4 +58,4 @@ const {title, description, image} = Astro.props;
     <meta name="description" content={description} />
 
     <!-- View Transitions -->
-    <ViewTransitions />
+    <ClientRouter />

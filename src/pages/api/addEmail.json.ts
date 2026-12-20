@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { Newsletter, db } from "astro:db";
+import { Newsletter, getDb } from "../../../db/client";
 
 export const prerender = false;
 
@@ -19,7 +19,7 @@ export const POST: APIRoute = async ({ request }) => {
         }
       );
     }
-    const res = await db.insert(Newsletter).values({
+    const res = await (await getDb()).insert(Newsletter).values({
       id: id,
       fullName: fullName,
       email: email,

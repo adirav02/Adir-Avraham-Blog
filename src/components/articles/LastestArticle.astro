@@ -10,7 +10,7 @@ type Props = {
 
 const {post} = Astro.props;
 const {author, description, title, cover, coverAlt} = post.data
-const url = `/articles/${post.slug}`;
+const url = `/articles/${post.id}`;
 const subheading = "Latest";
 
 ---
@@ -32,7 +32,7 @@ const subheading = "Latest";
                   class="text-blue-600 font-normal text-32px leading-tight tracking-heading hover:underline" 
                   href={url}>{title}</a>
               </p>
-              <Paragraph text={description}>
+              <Paragraph text={description} />
               
             </div>
 </div>

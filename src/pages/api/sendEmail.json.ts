@@ -3,8 +3,6 @@ export const prerender = false;
 import type { APIRoute } from "astro";
 import { Resend } from "resend";
 
-const resend = new Resend(import.meta.env.RESEND_API_KEY);
-
 export const POST: APIRoute = async ({ params, request }) => {
   const body = await request.json();
   const { to, from, html, subject, text } = body;
@@ -15,7 +13,10 @@ export const POST: APIRoute = async ({ params, request }) => {
     });
   }
 
-  const send = await resend.emails.send({
+  const apiKey = process.env.RESEND_API_KEY ?? import.meta.env.RESEND_API_KEY;
+  if (!apiKey) return new Response(null, { status: 503 });
+
+  const send = await new Resend(apiKey).emails.send({
     to,
     from,
     html,

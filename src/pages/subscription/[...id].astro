@@ -3,16 +3,15 @@ export const prerender = false;
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EmailSettings from "../../components/email-settings/EmailSettings.tsx";
 import HeadingPrimary from "../../components/headings/HeadingPrimary.astro";
-import { db } from "astro:db";
-import { Newsletter } from "astro:db";
-import { eq } from "astro:db";
+import { Newsletter, getDb } from "../../../db/client";
+import { eq } from "drizzle-orm";
 
 type Params = {
     id: string
 };
 
 const { id } = Astro.params as Params;
-const user = await db.select().from(Newsletter).where(eq(Newsletter.id, id));
+const user = await (await getDb()).select().from(Newsletter).where(eq(Newsletter.id, id));
 
 try {
   if (!user[0].id && !user[0].email && !user[0].fullName) {

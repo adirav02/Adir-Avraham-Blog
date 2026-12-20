@@ -1,8 +1,7 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
+import { unified } from "@astrojs/markdown-remark";
 import netlify from "@astrojs/netlify";
 import react from "@astrojs/react";
-import db from "@astrojs/db";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
@@ -12,15 +11,14 @@ import partytown from "@astrojs/partytown";
 export default defineConfig({
   site: "https://adiravraham.com",
   integrations: [
-    tailwind(),
     react(),
-    db(),
     mdx(),
     sitemap({
       filter: (page) => page !== "https://adiravraham.com/subscription/",
     }),
     partytown(),
   ],
+  markdown: { processor: unified() },
   output: "static",
   adapter: netlify(),
 });

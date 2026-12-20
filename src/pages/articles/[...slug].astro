@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import MarkdownWrapper from "../../layouts/MarkdownWrapper.astro";
 import type { CollectionEntry } from "astro:content";
 import { getEntries } from "astro:content";
@@ -13,7 +13,7 @@ import Prose from "../../components/articles/Prose.astro";
 export async function getStaticPaths() {
     const posts = await getCollection("posts");
     return posts.map((entry) =>({
-        params: {slug: entry.slug},
+        params: {slug: entry.id},
         props: {entry}
     }));
 }
@@ -23,7 +23,7 @@ type Props = {
 }
 
 const {entry} = Astro.props;
-const {Content} = await entry.render();
+const {Content} = await render(entry);
 
 const relatedPosts = entry.data.relatedPosts ? await getEntries(entry.data.relatedPosts) : [];
 ---

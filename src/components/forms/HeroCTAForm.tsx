@@ -27,18 +27,16 @@ const EmailSignupForm = () => {
     const id = uuidv4();
     console.log(id);
 
-    const finalHtml = render(
-      <ConfirmationEmail userFirstname={fullName as string} />,
-      { pretty: true }
-    );
-
-    const finalText = render(
-      <ConfirmationEmail userFirstname={fullName as string} />,
-      { plainText: true }
-    );
-
-    // Add to db
     try {
+      const finalHtml = await render(
+        <ConfirmationEmail userFirstname={fullName as string} />
+      );
+
+      const finalText = await render(
+        <ConfirmationEmail userFirstname={fullName as string} />,
+        { plainText: true }
+      );
+
       const res = await fetch("/api/addEmail.json", {
         method: "POST",
         headers: {
@@ -70,6 +68,7 @@ const EmailSignupForm = () => {
               text: finalText,
             }),
           });
+          if (!res.ok) throw new Error("Confirmation email failed");
           const data = await res.json();
           console.log(data);
           console.log("Success, email sent");
