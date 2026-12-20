@@ -21,6 +21,6 @@ export default defineConfig({
     }),
     partytown(),
   ],
-  output: "hybrid",
+  output: "static",
   adapter: netlify(),
 });
