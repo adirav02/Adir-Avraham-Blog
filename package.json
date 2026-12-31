@@ -44,7 +44,7 @@
       "postcss-selector-parser": "^6.1.6"
     },
     "@netlify/zip-it-and-ship-it": {
-      "minimatch": "^11.0.19"
+      "minimatch": "^11.0.25"
     },
     "archiver": {
       "readdir-glob": "^4.0.0"
@@ -56,6 +56,12 @@
     "svgo": {
       "css-select": "^7.0.0"
     },
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "minimatch@^11.0.0": "^11.0.25",
+    "html-to-text": {
+      "htmlparser2": "^12.0.0",
+      "dom-serializer": "^3.2.0"
+    },
+    "domutils": "^4.1.0"
   }
 }
