@@ -50,9 +50,9 @@
       "readdir-glob": "^4.0.0"
     },
     "@vercel/nft": {
-      "glob": "^15.0.9"
+      "glob": "^15.0.14"
     },
-    "tar": "^8.1.10",
+    "tar": "^8.2.1",
     "svgo": {
       "css-select": "^7.0.0"
     },
